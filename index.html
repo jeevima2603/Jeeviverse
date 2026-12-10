@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JeeviVerse — Your World, Your Vibe, Your Space.">
+<title>JeeviVerse | Your World, Your Vibe, Your Space</title>
+<style>
+:root{--pink:#ff4fa3;--purple:#6735b8;--ink:#30145e;--pale:#fff0fb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#ffe5f5,#eee4ff 55%,#fff7fb)}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 6%;background:#ffffffdf;position:sticky;top:0;backdrop-filter:blur(10px);z-index:2}
+.logo{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;letter-spacing:-1px;background:linear-gradient(90deg,#fa3295,#7135c4);color:transparent;background-clip:text}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-weight:650;font-size:.95rem}
+.btn{border:0;border-radius:99px;padding:12px 20px;background:linear-gradient(90deg,var(--pink),#9a48d0);color:white;font-weight:800;cursor:pointer}
+.btn.secondary{background:white;color:var(--purple);border:1px solid #d9b7ed}
+.hero{max-width:1100px;margin:34px auto 28px;padding:48px 7%;text-align:center;border-radius:30px;background:linear-gradient(130deg,#8c58d6,#d66bc1 58%,#f7a5d1);color:white;box-shadow:0 18px 45px #7b42aa30}
+.hero h1{font-size:clamp(2.3rem,7vw,4.6rem);margin:0 0 8px;line-height:1.08}.hero p{font-size:1.1rem;margin:10px auto;max-width:650px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px 45px}.section-title{text-align:center;margin:34px 0 20px;font-size:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:16px}.card{background:#ffffffdf;border:1px solid #fff;border-radius:22px;padding:22px 18px;box-shadow:0 8px 24px #6d35a514}.emoji{font-size:2rem}.card h3{margin:9px 0 5px}.card p{margin:0;line-height:1.5;color:#614a7d}
+.auth-section{max-width:760px;margin:30px auto 0;padding:26px;background:#ffffffeb;border:1px solid white;border-radius:26px;box-shadow:0 14px 38px #65309b18}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:20px}.tab{padding:11px 22px;border:1px solid #dfc5ef;border-radius:99px;background:white;color:var(--purple);font-weight:800;cursor:pointer}.tab.active{background:linear-gradient(90deg,var(--pink),#9550d0);color:white;border-color:transparent}
+form{display:grid;gap:13px;max-width:440px;margin:auto}label{font-weight:700;font-size:.92rem}input,select{width:100%;padding:12px 13px;border:1px solid #d8c1e8;border-radius:12px;background:#fff;font:inherit;color:var(--ink);margin-top:5px}input:focus,select:focus{outline:3px solid #e8c8ff}
+.hint{font-size:.85rem;color:#715b87;line-height:1.5}.notice{margin:22px 0 0;padding:16px 18px;background:#fff8fd;border:1px solid #f4c9e7;border-radius:18px;line-height:1.6}.status{padding:12px;border-radius:12px;background:#f4eaff;color:#4d247d;font-weight:650;display:none}
+[hidden]{display:none!important}footer{text-align:center;padding:24px;color:#684a83;font-size:.9rem}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.hero{margin:18px 12px;padding:38px 18px}.auth-section{padding:20px 15px}}
+
+.profile-section{max-width:760px;margin:28px auto 0;padding:26px;background:#ffffffeb;border:1px solid white;border-radius:26px;box-shadow:0 14px 38px #65309b18}
+.profile-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.avatar-row{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 14px}
+.avatar-choice{font-size:1.6rem;border:2px solid #e4c9f3;background:#fff;border-radius:14px;padding:8px 12px;cursor:pointer}
+.avatar-choice.selected{border-color:#e83d9b;background:#fff0fa}
+.profile-preview{background:linear-gradient(145deg,#fce2f4,#e8dcff);border:1px solid white;border-radius:20px;padding:22px;text-align:center}
+.profile-avatar{font-size:3.2rem}.profile-name{font-size:1.35rem;font-weight:850;margin:8px 0 4px}.profile-interests{color:#624a7b;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:650px){.profile-layout{grid-template-columns:1fr}.profile-section{padding:20px 15px}}
+
+
+.extra-section{max-width:1000px;margin:28px auto;padding:25px;background:#ffffffdf;border:1px solid white;border-radius:24px;box-shadow:0 10px 28px #65309b12}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.demo-output{margin-top:12px;padding:13px;border-radius:14px;background:#f7edff;color:#4d247d;line-height:1.5;min-height:42px}
+.small-card{background:#fff7fd;border:1px solid #f3d7ee;border-radius:17px;padding:16px}
+.quiz-option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:12px;border:1px solid #ddc7ed;background:white;color:#432266;font:inherit;cursor:pointer}
+.quiz-option:hover{background:#fff0fa}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">♡ JeeviVerse</div>
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#features">Explore</a><a href="#account">Account</a><a href="#profile">Profile</a><a href="#community">Community</a><a href="#fun">Fun</a><a href="#study">Study</a><a href="#events">Events</a><a href="#safety">Safety</a>
+  </nav>
+</header>
+<main id="home">
+  <section class="hero">
+    <div style="font-weight:800;letter-spacing:.04em">✨ A little space for big dreams ✨</div>
+    <h1>Welcome to JeeviVerse</h1>
+    <p><strong>Your World, Your Vibe, Your Space.</strong></p>
+    <p>Discover interests, learn something fun and let your creativity shine.</p>
+    <a class="btn" href="#features" style="display:inline-block;text-decoration:none;margin-top:12px">Explore the space →</a>
+  </section>
+  <section class="wrap" id="features">
+    <h2 class="section-title">Find your happy corner 💗</h2>
+    <div class="grid">
+      <article class="card"><div class="emoji">🌷</div><h3>Community</h3><p>Positive prompts and shared interests to help everyone feel welcome.</p></article>
+      <article class="card"><div class="emoji">🎮</div><h3>Fun Zone</h3><p>Try quizzes, puzzles and light-hearted challenges.</p></article>
+      <article class="card"><div class="emoji">🎨</div><h3>Creative Corner</h3><p>Explore art, writing, music ideas and creative projects.</p></article>
+      <article class="card"><div class="emoji">📚</div><h3>Study Hub</h3><p>Find study tips, learning resources and helpful explanations.</p></article>
+      <article class="card"><div class="emoji">🎉</div><h3>Events</h3><p>Discover safe, age-appropriate online activities and themed days.</p></article>
+    </div>
+
+    <section class="auth-section" id="account">
+      <h2 class="section-title" style="margin-top:0">Your JeeviVerse account 💜</h2>
+      <div class="tabs">
+        <button class="tab active" id="loginTab" type="button" aria-selected="true">Login</button>
+        <button class="tab" id="signupTab" type="button" aria-selected="false">Sign Up</button>
+      </div>
+
+      <form id="loginForm">
+        <label>Email or username
+          <input type="text" name="login" placeholder="Enter a demo username" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" placeholder="Enter a demo password" autocomplete="current-password" required>
+        </label>
+        <button class="btn" type="submit">Login (demo)</button>
+        <p class="hint">This is only a visual demo. No account is created and no details are sent or saved.</p>
+      </form>
+
+      <form id="signupForm" hidden>
+        <label>Display name
+          <input type="text" name="displayName" placeholder="Choose a nickname" maxlength="24" required>
+        </label>
+        <label>Age range
+          <select name="ageRange" required>
+            <option value="">Choose your age range</option>
+            <option>13–15</option><option>16–17</option><option>18–20</option>
+          </select>
+        </label>
+        <label>Email (demo only)
+          <input type="email" name="email" placeholder="name@example.com" autocomplete="off" required>
+        </label>
+        <label>Create a demo password
+          <input type="password" name="newPassword" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+        </label>
+        <button class="btn" type="submit">Create demo account</button>
+        <p class="hint">Use made-up details only. Do not enter your real email, password, phone number, school or address.</p>
+      </form>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
+
+
+
+    <section class="extra-section" id="community">
+      <h2 class="section-title" style="margin-top:0">Community Corner 🌷</h2>
+      <p>Explore kind, creative prompts. This demo does not publish posts or connect people.</p>
+      <div class="grid">
+        <article class="small-card"><div class="emoji">💭</div><strong>Today's prompt</strong><p>What is one small thing that made your day better?</p></article>
+        <article class="small-card"><div class="emoji">🎨</div><strong>Creative prompt</strong><p>Invent a new planet. What would you name it?</p></article>
+        <article class="small-card"><div class="emoji">🌱</div><strong>Kindness prompt</strong><p>Share one encouraging sentence someone might need to hear.</p></article>
+      </div>
+      <div class="notice"><strong>Friends & chat</strong><br>Friend discovery and private messaging are not enabled in this prototype. A real teen community needs strong privacy defaults, blocking/reporting, moderation and age-appropriate safeguards before social connections are switched on.</div>
+    </section>
+
+    <section class="extra-section" id="fun">
+      <h2 class="section-title" style="margin-top:0">Fun Zone 🎮</h2>
+      <div class="grid">
+        <article class="small-card">
+          <div class="emoji">🧠</div><h3>Quick Quiz</h3>
+          <p>Which planet is known as the Red Planet?</p>
+          <button class="quiz-option" type="button" data-answer="wrong">Venus</button>
+          <button class="quiz-option" type="button" data-answer="right">Mars</button>
+          <button class="quiz-option" type="button" data-answer="wrong">Jupiter</button>
+          <div class="demo-output" id="quizResult" aria-live="polite">Choose an answer to try the quiz.</div>
+        </article>
+        <article class="small-card">
+          <div class="emoji">✨</div><h3>Daily Challenge</h3>
+          <p>Write down three things you would love to learn this year.</p>
+          <button class="btn secondary" id="challengeBtn" type="button">Mark as tried</button>
+          <div class="demo-output" id="challengeResult" aria-live="polite">A small step is still progress!</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="extra-section" id="study">
+      <h2 class="section-title" style="margin-top:0">Study Hub 📚</h2>
+      <div class="grid">
+        <article class="small-card"><strong>Study tip</strong><p>Try 25 minutes of focused study, then take a short break.</p></article>
+        <article class="small-card"><strong>Reading tip</strong><p>After each page, write one sentence about what you understood.</p></article>
+        <article class="small-card"><strong>Revision tip</strong><p>Explain a topic in your own words to check your understanding.</p></article>
+      </div>
+    </section>
+
+    <section class="extra-section" id="events">
+      <h2 class="section-title" style="margin-top:0">Events & Good Vibes 🎉</h2>
+      <div class="grid">
+        <article class="small-card"><div class="emoji">📖</div><strong>Reading Week</strong><p>Pick a story and note your favourite idea.</p></article>
+        <article class="small-card"><div class="emoji">🖍️</div><strong>Art Day</strong><p>Create a picture inspired by your favourite season.</p></article>
+        <article class="small-card"><div class="emoji">🌍</div><strong>Kind Planet Day</strong><p>Think of one small way to care for your surroundings.</p></article>
+      </div>
+    </section>
+
+    <section class="profile-section" id="profile">
+      <h2 class="section-title" style="margin-top:0">Create your profile 🌷</h2>
+      <p class="hint" style="text-align:center">Make a fun display profile using a nickname and your interests. Preview only — nothing is saved.</p>
+      <div class="profile-layout">
+        <form id="profileForm">
+          <label>Choose an avatar</label>
+          <div class="avatar-row" role="group" aria-label="Choose an avatar">
+            <button class="avatar-choice selected" type="button" data-avatar="🌸" aria-pressed="true">🌸</button>
+            <button class="avatar-choice" type="button" data-avatar="🐻" aria-pressed="false">🐻</button>
+            <button class="avatar-choice" type="button" data-avatar="🦋" aria-pressed="false">🦋</button>
+            <button class="avatar-choice" type="button" data-avatar="🐱" aria-pressed="false">🐱</button>
+            <button class="avatar-choice" type="button" data-avatar="🌈" aria-pressed="false">🌈</button>
+          </div>
+          <label>Display nickname
+            <input id="profileName" type="text" maxlength="24" placeholder="Your nickname" autocomplete="off">
+          </label>
+          <label>Your interests
+            <input id="profileInterests" type="text" maxlength="80" placeholder="Art, music, books..." autocomplete="off">
+          </label>
+          <button class="btn" type="submit">Update preview</button>
+          <p class="hint">Please use a nickname. Don't add your full name, school, phone number, address or other private details.</p>
+        </form>
+        <aside class="profile-preview" aria-label="Profile preview">
+          <div class="profile-avatar" id="previewAvatar">🌸</div>
+          <div class="profile-name" id="previewName">Your nickname</div>
+          <div class="profile-interests" id="previewInterests">Your interests will appear here ✨</div>
+          <p class="hint">JeeviVerse profile preview</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="notice" id="safety"><strong>🛡️ Safety comes first</strong><br>
+      This is a front-end prototype only. Login and sign-up do not connect to a server, create accounts, or store information. A real launch needs secure account handling, privacy protections, age-appropriate safeguards, community rules, and active reporting and moderation. Never share your address, phone number, school details, passwords or live location.
+    </div>
+  </section>
+</main>
+<footer>Made with 💜 for good vibes · JeeviVerse<br>Interactive front-end demo — no real accounts, public posts, friend requests or messages.</footer>
+<script>
+const loginTab=document.getElementById('loginTab');
+const signupTab=document.getElementById('signupTab');
+const loginForm=document.getElementById('loginForm');
+const signupForm=document.getElementById('signupForm');
+const statusBox=document.getElementById('status');
+function show(which){
+  const isLogin=which==='login';
+  loginForm.hidden=!isLogin; signupForm.hidden=isLogin;
+  loginTab.classList.toggle('active',isLogin); signupTab.classList.toggle('active',!isLogin);
+  loginTab.setAttribute('aria-selected',String(isLogin)); signupTab.setAttribute('aria-selected',String(!isLogin));
+  statusBox.style.display='none';
+}
+loginTab.addEventListener('click',()=>show('login'));
+signupTab.addEventListener('click',()=>show('signup'));
+function demoSubmit(event){
+  event.preventDefault();
+  statusBox.textContent='Demo only 💗 Your details were not sent or saved. Real account creation is not enabled yet.';
+  statusBox.style.display='block';
+  event.target.reset();
+}
+loginForm.addEventListener('submit',demoSubmit);
+signupForm.addEventListener('submit',demoSubmit);
+signupForm.addEventListener('submit',demoSubmit);
+
+document.querySelectorAll('.quiz-option').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const result=document.getElementById('quizResult');
+    result.textContent=button.dataset.answer==='right'
+      ? 'Correct! 🌟 Mars is known as the Red Planet.'
+      : 'Not quite — try again! 💜';
+  });
+});
+document.getElementById('challengeBtn').addEventListener('click',()=>{
+  document.getElementById('challengeResult').textContent='Nice work! ✨ You tried today’s challenge. This demo does not save progress.';
+});
+
+
+const avatarButtons=[...document.querySelectorAll('.avatar-choice')];
+let chosenAvatar='🌸';
+avatarButtons.forEach(button=>{
+  button.addEventListener('click',()=>{
+    chosenAvatar=button.dataset.avatar;
+    avatarButtons.forEach(item=>{
+      const selected=item===button;
+      item.classList.toggle('selected',selected);
+      item.setAttribute('aria-pressed',String(selected));
+    });
+    document.getElementById('previewAvatar').textContent=chosenAvatar;
+  });
+});
+document.getElementById('profileForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const nickname=document.getElementById('profileName').value.trim();
+  const interests=document.getElementById('profileInterests').value.trim();
+  document.getElementById('previewName').textContent=nickname||'Your nickname';
+  document.getElementById('previewInterests').textContent=interests||'Your interests will appear here ✨';
+});
+
+</script>
+</body>
+</html>
